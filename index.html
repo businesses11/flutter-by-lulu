@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter by Lulu — Lash Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --rose:#e8a0b0;
+    --deep:#c2607a;
+    --blush:#f9eef1;
+    --petal:#f5d6df;
+    --charcoal:#2a1f23;
+    --muted:#7a5f66;
+  }
+  body{font-family:'Jost',sans-serif;background:#fff;color:var(--charcoal);overflow-x:hidden}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--petal)}
+  .nav-logo{display:flex;flex-direction:column;line-height:1}
+  .nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.08em;color:var(--charcoal)}
+  .nav-logo-main em{color:var(--deep);font-style:italic}
+  .nav-logo-sub{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.2s}
+  .nav-links a:hover{color:var(--deep)}
+  .nav-book{background:var(--deep);color:#fff;padding:0.55rem 1.4rem;border-radius:2rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;cursor:pointer;border:none;font-family:'Jost',sans-serif}
+  .nav-book:hover{background:var(--charcoal)}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:6rem 3rem 3rem;background:linear-gradient(135deg,#fff 0%,var(--blush) 100%);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,var(--petal) 0%,transparent 70%);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:350px;height:350px;background:radial-gradient(circle,var(--petal) 0%,transparent 70%);pointer-events:none}
+  .hero-content{max-width:580px;position:relative;z-index:1}
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.7rem}
+  .hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--deep)}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1.05;color:var(--charcoal);margin-bottom:0.3rem}
+  .hero-title em{color:var(--deep);font-style:italic}
+  .hero-title-by{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:300;color:var(--muted);margin-bottom:1.5rem;font-style:italic}
+  .hero-title-by strong{color:var(--deep);font-weight:400;font-style:italic}
+  .hero-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:2.5rem;font-weight:300}
+  .hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .btn-primary{background:var(--deep);color:#fff;padding:0.85rem 2.2rem;border-radius:3rem;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;border:none;font-family:'Jost',sans-serif}
+  .btn-primary:hover{background:var(--charcoal);transform:translateY(-1px)}
+  .btn-ghost{color:var(--deep);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:gap 0.2s}
+  .btn-ghost:hover{gap:0.8rem}
+  .hero-badge{position:absolute;right:3rem;bottom:3rem;width:140px;height:140px;background:var(--deep);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;z-index:1}
+  .hero-badge .price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;line-height:1}
+  .hero-badge .price-label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;margin-top:4px}
+
+  .trust{background:var(--charcoal);padding:1.2rem 3rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+  .trust-item{color:rgba(255,255,255,0.65);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;display:flex;align-items:center;gap:0.6rem}
+  .trust-dot{width:4px;height:4px;background:var(--rose);border-radius:50%;flex-shrink:0}
+
+  .section{padding:5rem 3rem}
+  .section-label{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--deep);margin-bottom:0.8rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--charcoal);margin-bottom:1rem}
+  .section-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:480px;font-weight:300;margin-bottom:3rem}
+
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+  .service-card{background:var(--blush);border-radius:1.5rem;padding:2.2rem;position:relative;overflow:hidden;transition:transform 0.25s}
+  .service-card:hover{transform:translateY(-4px)}
+  .service-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:var(--petal);border-radius:50%}
+  .service-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+  .service-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--charcoal);margin-bottom:0.5rem}
+  .service-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;font-weight:300}
+  .service-tag{display:inline-block;background:var(--deep);color:#fff;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:2rem;margin-top:1.2rem}
+  .service-card.featured{background:var(--charcoal)}
+  .service-card.featured .service-name{color:#fff}
+  .service-card.featured .service-desc{color:rgba(255,255,255,0.6)}
+  .service-card.featured::before{background:rgba(255,255,255,0.04)}
+  .service-card.featured .service-tag{background:var(--rose)}
+
+  .info-section{background:var(--blush);padding:5rem 3rem}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+  .info-card{background:#fff;border-radius:1.2rem;padding:2rem;display:flex;flex-direction:column;gap:0.7rem}
+  .info-icon{font-size:1.4rem}
+  .info-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--deep);font-weight:500}
+  .info-value{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--charcoal);line-height:1.3}
+  .info-note{font-size:0.8rem;color:var(--muted);line-height:1.6;font-weight:300}
+
+  .cta-section{padding:6rem 3rem;text-align:center;background:#fff;position:relative;overflow:hidden}
+  .cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,var(--blush) 0%,transparent 60%);pointer-events:none}
+  .ig-handle{display:inline-flex;align-items:center;gap:0.7rem;background:var(--blush);border:1px solid var(--petal);border-radius:3rem;padding:0.6rem 1.4rem;font-size:0.85rem;color:var(--muted);margin-bottom:2.5rem;position:relative;z-index:1}
+  .ig-handle svg{width:18px;height:18px}
+  .ig-btn{display:inline-flex;align-items:center;gap:0.8rem;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:1rem 2.5rem;border-radius:3rem;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;position:relative;z-index:1;font-family:'Jost',sans-serif;font-weight:500}
+  .ig-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(193,36,102,0.3)}
+  .ig-btn svg{width:20px;height:20px}
+  .cta-note{font-size:0.78rem;color:var(--muted);margin-top:1.2rem;letter-spacing:0.05em;position:relative;z-index:1}
+
+  footer{background:var(--charcoal);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo-main{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:#fff;letter-spacing:0.08em}
+  .footer-logo-main em{color:var(--rose);font-style:italic}
+  .footer-logo-sub{font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:3px}
+  .footer-info{font-size:0.75rem;color:rgba(255,255,255,0.4);letter-spacing:0.05em;text-align:right;line-height:1.9}
+  .footer-ig{display:flex;align-items:center;gap:0.5rem;color:var(--rose);font-size:0.75rem;text-decoration:none;margin-top:0.4rem;justify-content:flex-end;transition:opacity 0.2s}
+  .footer-ig:hover{opacity:0.7}
+  .footer-ig svg{width:14px;height:14px}
+
+  @media(max-width:640px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hero{padding:5rem 1.5rem 5rem}
+    .hero-badge{right:1.5rem;bottom:1.5rem;width:110px;height:110px}
+    .hero-badge .price{font-size:1.8rem}
+    .section,.info-section,.cta-section{padding:3.5rem 1.5rem}
+    .trust{padding:1rem 1.5rem;gap:1.5rem}
+    footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+    .footer-info{text-align:center}
+    .footer-ig{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-main">flutter <em>by lulu</em></div>
+    <div class="nav-logo-sub">lash studio</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#info">Details</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="https://www.instagram.com/official_lashesbylulu" target="_blank" class="nav-book">Book on Instagram</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lash studio · Villa Kishk, Kafr Abdou</p>
+    <h1 class="hero-title">Wake up <em>flawless,</em></h1>
+    <p class="hero-title-by">lashes by <strong>Lulu</strong></p>
+    <p class="hero-sub">Handcrafted lash extensions that last a full week — no mascara, no fuss, just effortlessly beautiful eyes every single morning.</p>
+    <div class="hero-actions">
+      <a href="https://www.instagram.com/official_lashesbylulu" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Book via Instagram
+      </a>
+      <a href="#services" class="btn-ghost">Explore styles →</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <span class="price">150<small style="font-size:1rem">EGP</small></span>
+    <span class="price-label">per session</span>
+  </div>
+</section>
+
+<div class="trust">
+  <span class="trust-item"><span class="trust-dot"></span>Classic · Volume · Cat Eye</span>
+  <span class="trust-item"><span class="trust-dot"></span>Lasts up to one week</span>
+  <span class="trust-item"><span class="trust-dot"></span>Book 1 day in advance</span>
+  <span class="trust-item"><span class="trust-dot"></span>Villa Kishk, Kafr Abdou</span>
+</div>
+
+<section class="section" id="services">
+  <p class="section-label">What Lulu offers</p>
+  <h2 class="section-title">Choose your flutter</h2>
+  <p class="section-sub">Every set is tailored by hand to complement your natural eye shape — whether you want barely-there or bold and dramatic.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✦</span>
+      <div class="service-name">Classic</div>
+      <p class="service-desc">One extension per natural lash for a clean, polished everyday look. Subtle, refined, and effortlessly pretty.</p>
+      <span class="service-tag">Natural &amp; timeless</span>
+    </div>
+    <div class="service-card featured">
+      <span class="service-icon" style="color:var(--rose)">✦</span>
+      <div class="service-name">Volume</div>
+      <p class="service-desc">Multiple ultra-fine extensions fanned per lash for dramatic fullness. Full, fluffy, and absolutely stunning.</p>
+      <span class="service-tag">Most popular</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✦</span>
+      <div class="service-name">Cat Eye</div>
+      <p class="service-desc">Longer extensions on the outer corners for a sultry, lifted shape that elongates and defines your gaze.</p>
+      <span class="service-tag">Sultry &amp; lifted</span>
+    </div>
+  </div>
+</section>
+
+<section class="info-section" id="info">
+  <p class="section-label">Everything you need to know</p>
+  <h2 class="section-title">Appointment details</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">📅</div>
+      <div class="info-label">Available days</div>
+      <div class="info-value">Sunday, Tuesday &amp; Thursday</div>
+      <p class="info-note">Sessions run on these three days each week. Spots are limited, so don't sleep on it!</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⏰</div>
+      <div class="info-label">Booking notice</div>
+      <div class="info-value">Book 1 day before</div>
+      <p class="info-note">Send Lulu a DM at least one day ahead of your desired date to lock in your spot.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div class="info-label">Location</div>
+      <div class="info-value">Villa Kishk, Kafr Abdou</div>
+      <p class="info-note">A cozy, private studio. Exact address details are shared after your booking is confirmed.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">💸</div>
+      <div class="info-label">Price</div>
+      <div class="info-value">150 EGP — all styles</div>
+      <p class="info-note">Classic, Volume, or Cat Eye — same flat rate across the board. No surprises.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="booking">
+  <p class="section-label" style="position:relative;z-index:1">Ready for your flutter?</p>
+  <h2 class="section-title" style="position:relative;z-index:1;max-width:540px;margin:0 auto 0.8rem">Book your appointment with Lulu</h2>
+  <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;font-weight:300;max-width:440px;margin:0 auto 1.5rem;position:relative;z-index:1">Slide into Lulu's DMs on Instagram to reserve your date. Easy, quick, and she'll take care of the rest.</p>
+  <div class="ig-handle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    @official_lashesbylulu
+  </div>
+  <br>
+  <a href="https://www.instagram.com/official_lashesbylulu" target="_blank" class="ig-btn">
+    <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    DM Lulu on Instagram
+  </a>
+  <p class="cta-note">Sun · Tue · Thu &nbsp;·&nbsp; Book 1 day ahead &nbsp;·&nbsp; 150 EGP</p>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo-main">flutter <em>by lulu</em></div>
+    <div class="footer-logo-sub">lash studio · Kafr Abdou</div>
+  </div>
+  <div class="footer-info">
+    <div>Sun · Tue · Thu &nbsp;|&nbsp; Book 1 day ahead &nbsp;|&nbsp; 150 EGP</div>
+    <a href="https://www.instagram.com/official_lashesbylulu" target="_blank" class="footer-ig">
+      <svg viewBox="0 0 24 24" fill="var(--rose)" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @official_lashesbylulu
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
